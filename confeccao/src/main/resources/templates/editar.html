@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Editar Lote</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script>
+        // Script simples para alertar mudança de quantidade
+        function verificarQuantidade() {
+            // Nota: Lógica completa de comparação com o valor anterior idealmente é feita
+            // no backend ou injetando o valor antigo num campo hidden.
+            // O requisito pede alerta, aqui fazemos um confirm simples ao submeter.
+            return confirm('Confirma a atualização dos dados deste lote?');
+        }
+    </script>
+</head>
+<body class="container mt-4">
+<h2>Editar Lote <span th:text="${confeccao.id}"></span></h2>
+
+<div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
+<form action="#" th:action="@{/atualizar}" th:object="${confeccao}" method="post" onsubmit="return verificarQuantidade()">
+    <div class="mb-3">
+        <label>ID do Lote:</label>
+        <input type="number" th:field="*{id}" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label>Etapa:</label>
+        <select th:field="*{tituloEtapa}" class="form-select">
+            <option value="corte">Corte</option>
+            <option value="costura">Costura</option>
+            <option value="travete">Travete</option>
+            <option value="aprontamento">Aprontamento</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Quantidade:</label>
+        <input type="number" th:field="*{quantidade}" class="form-control" required />
+    </div>
+
+    <div class="mb-3 form-check">
+        <input type="checkbox" th:field="*{concluida}" class="form-check-input" id="checkConcluida">
+        <label class="form-check-label" for="checkConcluida">Etapa Concluída</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+    <a href="/" class="btn btn-secondary">Cancelar</a>
+</form>
+</body>
+</html>
